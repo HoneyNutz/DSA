@@ -546,15 +546,15 @@ label {
 .bg-error { background-color: var(--color-error); }
 .bg-info { background-color: var(--color-info); }
 
-/* Search Bar Exception - Always light theme for better UX */
+/* Search Bar Styles */
 .search-bar-input {
-  background-color: #ffffff !important;
-  color: #111827 !important;
-  border-color: #d1d5db !important;
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  border-color: var(--md-sys-color-outline);
 }
 
 .search-bar-input::placeholder {
-  color: #6b7280 !important;
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 /* Enhanced Brand Color Utility Classes */

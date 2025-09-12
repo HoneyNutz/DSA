@@ -167,21 +167,30 @@ export default function Home() {
 
       {/* Quick Links - Show only when no active search */}
       {!hasActiveSearch && (
-        <section className="bg-secondary py-16">
-          <div className="mx-auto max-w-6xl px-4 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Link href="/submit" className="md-elevated-card hover:md-elevation-2 md-motion-easing-standard md-motion-duration-short4">
-              <div className="md-label-medium text-tertiary">Get Started</div>
-              <div className="mt-1 md-title-large font-semibold">Submit a new DSA</div>
-              <div className="mt-2 md-body-medium text-secondary">Create a DSA with structured content and attach documents via the wizard.</div>
-              <div className="mt-4"><span className="md-filled-button md-label-large bg-brand">Submit</span></div>
-            </Link>
-            <div className="md-elevated-card">
-              <div className="md-label-medium text-tertiary">Quick Actions</div>
-              <div className="mt-1 md-title-large font-semibold">Browse & Filter</div>
-              <div className="mt-2 md-body-medium text-secondary">Use the search bar above or click below to explore by category.</div>
-              <div className="mt-4">
-                <button onClick={() => setSidebarOpen(true)} className="md-filled-button md-label-large bg-brand-secondary">Explore Filters</button>
-              </div>
+        <section className="py-12 bg-primary">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Submit a new DSA */}
+              <Link href="/submit" className="group md-outlined-card flex items-center gap-6 p-6 hover:bg-surface-container-low md-motion-easing-standard md-motion-duration-short4">
+                <div className="bg-brand-light p-3 rounded-full">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
+                </div>
+                <div>
+                  <h3 className="md-title-large font-semibold text-primary">Submit a new DSA</h3>
+                  <p className="md-body-medium text-secondary mt-1">Create and submit a new agreement through the guided wizard.</p>
+                </div>
+              </Link>
+
+              {/* Browse & Filter */}
+              <button onClick={() => setSidebarOpen(true)} className="group md-outlined-card flex items-center gap-6 p-6 hover:bg-surface-container-low md-motion-easing-standard md-motion-duration-short4 text-left">
+                <div className="bg-brand-light p-3 rounded-full">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V19l-4 2v-5.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
+                </div>
+                <div>
+                  <h3 className="md-title-large font-semibold text-primary">Browse & Filter</h3>
+                  <p className="md-body-medium text-secondary mt-1">Explore existing agreements using advanced filters and categories.</p>
+                </div>
+              </button>
             </div>
           </div>
         </section>

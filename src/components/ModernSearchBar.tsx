@@ -70,9 +70,9 @@ export default function ModernSearchBar({ initial = "", placeholder = "Search DS
   return (
     <div className="w-full max-w-4xl mx-auto" ref={containerRef}>
       <form onSubmit={handleSubmit} className="relative">
-        <div className="relative">
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-tertiary">
-            <MagnifyingGlassIcon className="w-5 h-5" />
+        <div className="relative flex items-center">
+          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-tertiary z-10">
+            <MagnifyingGlassIcon className="h-5 w-5" aria-hidden="true" />
           </div>
           <input
             ref={inputRef}
