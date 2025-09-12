@@ -1,26 +1,684 @@
 @import "tailwindcss";
 
+/* 
+ * Material Design 3 Theme System with 508 Compliance
+ * Following WCAG AA standards and Material Design 3 principles
+ * Incorporating: Dynamic Color, Typography Scale, Elevation, Shape, Motion
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Material Design 3 - Dynamic Color System */
+  /* Surface Colors */
+  --md-sys-color-surface: #fef7ff;
+  --md-sys-color-surface-dim: #ded8e1;
+  --md-sys-color-surface-bright: #fef7ff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f7f2fa;
+  --md-sys-color-surface-container: #f1ecf4;
+  --md-sys-color-surface-container-high: #ece6f0;
+  --md-sys-color-surface-container-highest: #e6e0e9;
+  
+  /* Legacy mappings for compatibility */
+  --color-bg-primary: var(--md-sys-color-surface);
+  --color-bg-secondary: var(--md-sys-color-surface-container-low);
+  --color-bg-tertiary: var(--md-sys-color-surface-container);
+  --color-bg-elevated: var(--md-sys-color-surface-container-low);
+  
+  /* Text Colors */
+  --md-sys-color-on-surface: #1d1b20;
+  --md-sys-color-on-surface-variant: #49454f;
+  --md-sys-color-outline: #79747e;
+  --md-sys-color-outline-variant: #cac4d0;
+  
+  /* Legacy mappings */
+  --color-text-primary: var(--md-sys-color-on-surface);
+  --color-text-secondary: var(--md-sys-color-on-surface-variant);
+  --color-text-tertiary: var(--md-sys-color-outline);
+  --color-text-inverse: #ffffff;
+  
+  /* Border Colors */
+  --color-border-primary: var(--md-sys-color-outline-variant);
+  --color-border-secondary: var(--md-sys-color-outline);
+  --color-border-focus: var(--md-sys-color-primary);
+  
+  /* Brand Colors - State Department palette (adapted for MD3) */
+  --color-brand-primary: #0a2240;
+  --color-brand-secondary: #1e3a5f;
+  --color-brand-accent: #d01319;
+  --color-brand-accent-light: #e8434a;
+  --color-brand-accent-dark: #a00f15;
+  --color-brand-muted: #6b7280;
+  --color-brand-gold: #c5a572;
+  --color-brand-gold-light: #d4b886;
+  --color-brand-gold-dark: #b5955e;
+  
+  /* Material Design 3 - Primary Colors (using brand colors) */
+  --md-sys-color-primary: var(--color-brand-primary);
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #e1ecf7;
+  --md-sys-color-on-primary-container: var(--color-brand-primary);
+  
+  /* Interactive States - Brand Enhanced */
+  --color-interactive-primary: var(--color-brand-primary);
+  --color-interactive-primary-hover: var(--color-brand-secondary);
+  --color-interactive-accent: var(--color-brand-accent);
+  --color-interactive-accent-hover: var(--color-brand-accent-light);
+  --color-interactive-secondary: var(--color-brand-gold);
+  --color-interactive-secondary-hover: var(--color-brand-gold-light);
+  
+  /* Secondary Colors - Brand Enhanced */
+  --md-sys-color-secondary: var(--color-brand-gold);
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #f5f1e8;
+  --md-sys-color-on-secondary-container: var(--color-brand-gold-dark);
+  
+  /* Material Design 3 - Status Colors */
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  
+  /* Status Colors - Brand Enhanced */
+  --color-success: #059669;
+  --color-success-container: #dcfce7;
+  --color-warning: var(--color-brand-gold-dark);
+  --color-warning-container: #fef3c7;
+  --color-error: var(--color-brand-accent);
+  --color-error-container: #fee2e2;
+  --color-info: var(--color-brand-primary);
+  --color-info-container: var(--md-sys-color-primary-container);
+  
+  /* Form Elements */
+  --color-input-bg: var(--md-sys-color-surface-container-highest);
+  --color-input-border: var(--md-sys-color-outline);
+  --color-input-text: var(--md-sys-color-on-surface);
+  --color-input-placeholder: var(--md-sys-color-on-surface-variant);
+  
+  /* Material Design 3 - Elevation Tokens */
+  --md-sys-elevation-level0: 0px 0px 0px 0px rgba(0, 0, 0, 0.2), 0px 0px 0px 0px rgba(0, 0, 0, 0.14), 0px 0px 0px 0px rgba(0, 0, 0, 0.12);
+  --md-sys-elevation-level1: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  --md-sys-elevation-level2: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+  --md-sys-elevation-level3: 0px 3px 3px -2px rgba(0, 0, 0, 0.2), 0px 3px 4px 0px rgba(0, 0, 0, 0.14), 0px 1px 8px 0px rgba(0, 0, 0, 0.12);
+  --md-sys-elevation-level4: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+  --md-sys-elevation-level5: 0px 3px 5px -1px rgba(0, 0, 0, 0.2), 0px 5px 8px 0px rgba(0, 0, 0, 0.14), 0px 1px 14px 0px rgba(0, 0, 0, 0.12);
+  
+  /* Material Design 3 - Shape Tokens */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Material Design 3 - Dark Mode Theme */
+[data-theme="dark"] {
+  /* Surface Colors - Dark */
+  --md-sys-color-surface: #0f1419;
+  --md-sys-color-surface-dim: #0f1419;
+  --md-sys-color-surface-bright: #2d3748;
+  --md-sys-color-surface-container-lowest: #0a0e13;
+  --md-sys-color-surface-container-low: #1a202c;
+  --md-sys-color-surface-container: #1e2532;
+  --md-sys-color-surface-container-high: #2a3441;
+  --md-sys-color-surface-container-highest: #374151;
+  
+  /* Legacy mappings */
+  --color-bg-primary: var(--md-sys-color-surface);
+  --color-bg-secondary: var(--md-sys-color-surface-container-low);
+  --color-bg-tertiary: var(--md-sys-color-surface-container);
+  --color-bg-elevated: var(--md-sys-color-surface-container-low);
+  
+  /* Brand Colors - Dark Mode Adjustments */
+  --color-brand-primary: #4a90e2;
+  --color-brand-secondary: #6ba3f0;
+  --color-brand-accent: #ff4757;
+  --color-brand-accent-light: #ff6b7a;
+  --color-brand-accent-dark: #e73c4e;
+  --color-brand-gold: #f1c40f;
+  --color-brand-gold-light: #f4d03f;
+  --color-brand-gold-dark: #d4ac0d;
+  
+  /* Primary Colors - Dark Mode */
+  --md-sys-color-primary: var(--color-brand-primary);
+  --md-sys-color-primary-container: #1e3a5f;
+  --md-sys-color-on-primary-container: #b3d4ff;
+  
+  /* Secondary Colors - Dark Mode */
+  --md-sys-color-secondary: var(--color-brand-gold);
+  --md-sys-color-secondary-container: #3d3420;
+  --md-sys-color-on-secondary-container: #f4e6a1;
+  
+  /* Text Colors - Dark */
+  --md-sys-color-on-surface: #f8fafc;
+  --md-sys-color-on-surface-variant: #cbd5e1;
+  --md-sys-color-outline: #94a3b8;
+  --md-sys-color-outline-variant: #475569;
+  
+  /* Legacy mappings */
+  --color-text-primary: var(--md-sys-color-on-surface);
+  --color-text-secondary: var(--md-sys-color-on-surface-variant);
+  --color-text-tertiary: var(--md-sys-color-outline);
+  --color-text-inverse: #0f172a;
+  
+  /* Border Colors - Dark */
+  --color-border-primary: var(--md-sys-color-outline-variant);
+  --color-border-secondary: var(--md-sys-color-outline);
+  --color-border-focus: var(--md-sys-color-primary);
+  
+  /* Interactive States - Dark Mode */
+  --color-interactive-primary: var(--color-brand-primary);
+  --color-interactive-primary-hover: var(--color-brand-secondary);
+  --color-interactive-accent: var(--color-brand-accent);
+  --color-interactive-accent-hover: var(--color-brand-accent-light);
+  --color-interactive-secondary: var(--color-brand-gold);
+  --color-interactive-secondary-hover: var(--color-brand-gold-light);
+  
+  /* Material Design 3 - Status Colors Dark */
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+  
+  /* Status colors - Dark mode */
+  --color-success: #10b981;
+  --color-warning: var(--color-brand-gold);
+  --color-error: var(--color-brand-accent);
+  --color-info: var(--color-brand-primary);
+  
+  /* Form elements - Dark mode */
+  --color-input-bg: var(--md-sys-color-surface-container-highest);
+  --color-input-border: var(--md-sys-color-outline);
+  --color-input-text: var(--md-sys-color-on-surface);
+  --color-input-placeholder: var(--md-sys-color-on-surface-variant);
 }
 
+/* System preference fallback */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme]) {
+    --color-bg-primary: #0f172a;
+    --color-bg-secondary: #1e293b;
+    --color-bg-tertiary: #334155;
+    --color-bg-elevated: #1e293b;
+    
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #e2e8f0;
+    --color-text-tertiary: #cbd5e1;
+    --color-text-inverse: #0f172a;
+    
+    --color-border-primary: #475569;
+    --color-border-secondary: #64748b;
+    --color-border-focus: #60a5fa;
+    
+    --color-brand-primary: #f8fafc;
+    --color-brand-secondary: #60a5fa;
+    --color-brand-accent: #f87171;
+    --color-brand-muted: #94a3b8;
+    
+    --color-interactive-primary: #3b82f6;
+    --color-interactive-primary-hover: #60a5fa;
+    --color-interactive-secondary: #64748b;
+    --color-interactive-secondary-hover: #94a3b8;
+    
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+    --color-info: #3b82f6;
+    
+    --color-input-bg: #1f2937;
+    --color-input-border: #4b5563;
+    --color-input-text: #f9fafb;
+    --color-input-placeholder: #9ca3af;
   }
 }
 
+/* Base Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-open-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+/* Material Design 3 - Typography Scale */
+:root {
+  /* Display Typography */
+  --md-sys-typescale-display-large-font-size: 3.5rem;    /* 56px */
+  --md-sys-typescale-display-medium-font-size: 2.8125rem; /* 45px */
+  --md-sys-typescale-display-small-font-size: 2.25rem;   /* 36px */
+  
+  /* Headline Typography */
+  --md-sys-typescale-headline-large-font-size: 2rem;     /* 32px */
+  --md-sys-typescale-headline-medium-font-size: 1.75rem; /* 28px */
+  --md-sys-typescale-headline-small-font-size: 1.5rem;   /* 24px */
+  
+  /* Title Typography */
+  --md-sys-typescale-title-large-font-size: 1.375rem;    /* 22px */
+  --md-sys-typescale-title-medium-font-size: 1rem;       /* 16px */
+  --md-sys-typescale-title-small-font-size: 0.875rem;    /* 14px */
+  
+  /* Body Typography */
+  --md-sys-typescale-body-large-font-size: 1rem;         /* 16px */
+  --md-sys-typescale-body-medium-font-size: 0.875rem;    /* 14px */
+  --md-sys-typescale-body-small-font-size: 0.75rem;      /* 12px */
+  
+  /* Label Typography */
+  --md-sys-typescale-label-large-font-size: 0.875rem;    /* 14px */
+  --md-sys-typescale-label-medium-font-size: 0.75rem;    /* 12px */
+  --md-sys-typescale-label-small-font-size: 0.6875rem;   /* 11px */
+}
+
+/* Typography Classes */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-eb-garamond), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  color: var(--color-brand-primary);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 { font-size: var(--md-sys-typescale-display-small-font-size); }
+h2 { font-size: var(--md-sys-typescale-headline-large-font-size); }
+h3 { font-size: var(--md-sys-typescale-headline-medium-font-size); }
+h4 { font-size: var(--md-sys-typescale-headline-small-font-size); }
+h5 { font-size: var(--md-sys-typescale-title-large-font-size); }
+h6 { font-size: var(--md-sys-typescale-title-medium-font-size); }
+
+/* Material Design 3 Typography Utility Classes */
+.md-display-large { font-size: var(--md-sys-typescale-display-large-font-size); line-height: 1.12; }
+.md-display-medium { font-size: var(--md-sys-typescale-display-medium-font-size); line-height: 1.16; }
+.md-display-small { font-size: var(--md-sys-typescale-display-small-font-size); line-height: 1.22; }
+
+.md-headline-large { font-size: var(--md-sys-typescale-headline-large-font-size); line-height: 1.25; }
+.md-headline-medium { font-size: var(--md-sys-typescale-headline-medium-font-size); line-height: 1.29; }
+.md-headline-small { font-size: var(--md-sys-typescale-headline-small-font-size); line-height: 1.33; }
+
+.md-title-large { font-size: var(--md-sys-typescale-title-large-font-size); line-height: 1.27; font-weight: 500; }
+.md-title-medium { font-size: var(--md-sys-typescale-title-medium-font-size); line-height: 1.5; font-weight: 500; }
+.md-title-small { font-size: var(--md-sys-typescale-title-small-font-size); line-height: 1.43; font-weight: 500; }
+
+.md-body-large { font-size: var(--md-sys-typescale-body-large-font-size); line-height: 1.5; }
+.md-body-medium { font-size: var(--md-sys-typescale-body-medium-font-size); line-height: 1.43; }
+.md-body-small { font-size: var(--md-sys-typescale-body-small-font-size); line-height: 1.33; }
+
+.md-label-large { font-size: var(--md-sys-typescale-label-large-font-size); line-height: 1.43; font-weight: 500; }
+.md-label-medium { font-size: var(--md-sys-typescale-label-medium-font-size); line-height: 1.33; font-weight: 500; }
+.md-label-small { font-size: var(--md-sys-typescale-label-small-font-size); line-height: 1.45; font-weight: 500; }
+
+p {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Material Design 3 - Form Elements */
+.input, input, select, textarea {
+  background-color: var(--color-input-bg);
+  color: var(--color-input-text);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  padding: 0.75rem 1rem;
+  font-size: var(--md-sys-typescale-body-large-font-size);
+  line-height: 1.5;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  min-height: 3rem;
+}
+
+/* Material Design 3 - Filled Input Style */
+.md-filled-input {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border: none;
+  border-bottom: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0 0;
+  padding: 1.5rem 1rem 0.5rem;
+}
+
+/* Material Design 3 - Outlined Input Style */
+.md-outlined-input {
+  background-color: transparent;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  padding: 0.75rem 1rem;
+}
+
+input::placeholder, 
+textarea::placeholder,
+select::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+input:focus, 
+select:focus, 
+textarea:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+label {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+/* Material Design 3 - Button Components */
+.btn-primary, .md-filled-button {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  padding: 0.625rem 1.5rem;
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: 500;
+  line-height: 1.43;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: var(--md-sys-elevation-level0);
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary:hover, .md-filled-button:hover {
+  background-color: var(--color-interactive-primary-hover);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.btn-secondary, .md-outlined-button {
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+  padding: 0.625rem 1.5rem;
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: 500;
+  line-height: 1.43;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-secondary:hover, .md-outlined-button:hover {
+  background-color: var(--md-sys-color-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+.btn-danger, .md-filled-button-error {
+  background-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  padding: 0.625rem 1.5rem;
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: 500;
+  line-height: 1.43;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-danger:hover, .md-filled-button-error:hover {
+  background-color: var(--color-brand-accent);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+/* Material Design 3 - Text Button */
+.md-text-button {
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  padding: 0.625rem 0.75rem;
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: 500;
+  line-height: 1.43;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md-text-button:hover {
+  background-color: var(--md-sys-color-primary-container);
+}
+
+/* Material Design 3 - Floating Action Button */
+.md-fab {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-large);
+  width: 3.5rem;
+  height: 3.5rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: var(--md-sys-elevation-level3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md-fab:hover {
+  box-shadow: var(--md-sys-elevation-level4);
+}
+
+/* Links */
+.link-brand {
+  color: var(--color-brand-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link-brand:hover {
+  color: var(--color-interactive-primary-hover);
+  text-decoration: underline;
+}
+
+.link-danger {
+  color: var(--color-error);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link-danger:hover {
+  color: var(--color-brand-accent);
+  text-decoration: underline;
+}
+
+/* Material Design 3 - Card Components */
+.card, .md-filled-card {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-medium);
+  padding: 1rem;
+  box-shadow: var(--md-sys-elevation-level1);
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.card:hover, .md-filled-card:hover {
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+/* Material Design 3 - Elevated Card */
+.md-elevated-card {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-medium);
+  padding: 1rem;
+  box-shadow: var(--md-sys-elevation-level1);
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md-elevated-card:hover {
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+/* Material Design 3 - Outlined Card */
+.md-outlined-card {
+  background-color: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  padding: 1rem;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md-outlined-card:hover {
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+/* Status Colors */
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-error { color: var(--color-error); }
+.text-info { color: var(--color-info); }
+
+.bg-success { background-color: var(--color-success); }
+.bg-warning { background-color: var(--color-warning); }
+.bg-error { background-color: var(--color-error); }
+.bg-info { background-color: var(--color-info); }
+
+/* Search Bar Exception - Always light theme for better UX */
+.search-bar-input {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-color: #d1d5db !important;
+}
+
+.search-bar-input::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Enhanced Brand Color Utility Classes */
+.text-brand { color: var(--color-brand-primary); }
+.text-brand-secondary { color: var(--color-brand-secondary); }
+.text-brand-accent { color: var(--color-brand-accent); }
+.text-brand-gold { color: var(--color-brand-gold); }
+.text-brand-muted { color: var(--color-brand-muted); }
+
+.bg-brand { background-color: var(--color-brand-primary); color: white; }
+.bg-brand-secondary { background-color: var(--color-brand-secondary); color: white; }
+.bg-brand-accent { background-color: var(--color-brand-accent); color: white; }
+.bg-brand-gold { background-color: var(--color-brand-gold); color: white; }
+.bg-brand-light { background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+
+.border-brand { border-color: var(--color-brand-primary); }
+.border-brand-accent { border-color: var(--color-brand-accent); }
+.border-brand-gold { border-color: var(--color-brand-gold); }
+
+/* Status Color Utilities with Brand Integration */
+.status-success { background-color: var(--color-success-container); color: var(--color-success); border: 1px solid var(--color-success); }
+.status-warning { background-color: var(--color-warning-container); color: var(--color-warning); border: 1px solid var(--color-warning); }
+.status-error { background-color: var(--color-error-container); color: var(--color-error); border: 1px solid var(--color-error); }
+.status-info { background-color: var(--color-info-container); color: var(--color-info); border: 1px solid var(--color-info); }
+
+/* Interactive Brand Elements */
+.brand-badge {
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-secondary));
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.brand-accent-badge {
+  background: linear-gradient(135deg, var(--color-brand-accent), var(--color-brand-accent-light));
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.brand-gold-badge {
+  background: linear-gradient(135deg, var(--color-brand-gold-dark), var(--color-brand-gold));
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Utility Classes */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary { color: var(--color-text-tertiary); }
+
+.bg-primary { background-color: var(--color-bg-primary); }
+.bg-secondary { background-color: var(--color-bg-secondary); }
+.bg-tertiary { background-color: var(--color-bg-tertiary); }
+.bg-elevated { background-color: var(--color-bg-elevated); }
+
+.border-primary { border-color: var(--color-border-primary); }
+.border-secondary { border-color: var(--color-border-secondary); }
+
+/* Material Design 3 - Nested Card Component */
+.card-nested {
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-small);
+  padding: 0.75rem;
+  box-shadow: var(--md-sys-elevation-level0);
+}
+
+/* Material Design 3 - Elevation Utility Classes */
+.md-elevation-0 { box-shadow: var(--md-sys-elevation-level0); }
+.md-elevation-1 { box-shadow: var(--md-sys-elevation-level1); }
+.md-elevation-2 { box-shadow: var(--md-sys-elevation-level2); }
+.md-elevation-3 { box-shadow: var(--md-sys-elevation-level3); }
+.md-elevation-4 { box-shadow: var(--md-sys-elevation-level4); }
+.md-elevation-5 { box-shadow: var(--md-sys-elevation-level5); }
+
+/* Material Design 3 - Shape Utility Classes */
+.md-shape-none { border-radius: var(--md-sys-shape-corner-none); }
+.md-shape-extra-small { border-radius: var(--md-sys-shape-corner-extra-small); }
+.md-shape-small { border-radius: var(--md-sys-shape-corner-small); }
+.md-shape-medium { border-radius: var(--md-sys-shape-corner-medium); }
+.md-shape-large { border-radius: var(--md-sys-shape-corner-large); }
+.md-shape-extra-large { border-radius: var(--md-sys-shape-corner-extra-large); }
+.md-shape-full { border-radius: var(--md-sys-shape-corner-full); }
+
+/* Material Design 3 - Surface Color Utility Classes */
+.md-surface { background-color: var(--md-sys-color-surface); }
+.md-surface-dim { background-color: var(--md-sys-color-surface-dim); }
+.md-surface-bright { background-color: var(--md-sys-color-surface-bright); }
+.md-surface-container-lowest { background-color: var(--md-sys-color-surface-container-lowest); }
+.md-surface-container-low { background-color: var(--md-sys-color-surface-container-low); }
+.md-surface-container { background-color: var(--md-sys-color-surface-container); }
+.md-surface-container-high { background-color: var(--md-sys-color-surface-container-high); }
+.md-surface-container-highest { background-color: var(--md-sys-color-surface-container-highest); }
+
+/* Material Design 3 - Motion and Transitions */
+.md-motion-easing-standard { transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+.md-motion-easing-decelerated { transition-timing-function: cubic-bezier(0, 0, 0, 1); }
+.md-motion-easing-accelerated { transition-timing-function: cubic-bezier(0.3, 0, 1, 1); }
+.md-motion-duration-short1 { transition-duration: 50ms; }
+.md-motion-duration-short2 { transition-duration: 100ms; }
+.md-motion-duration-short3 { transition-duration: 150ms; }
+.md-motion-duration-short4 { transition-duration: 200ms; }
+.md-motion-duration-medium1 { transition-duration: 250ms; }
+.md-motion-duration-medium2 { transition-duration: 300ms; }
+.md-motion-duration-medium3 { transition-duration: 350ms; }
+.md-motion-duration-medium4 { transition-duration: 400ms; }
+.md-motion-duration-long1 { transition-duration: 450ms; }
+.md-motion-duration-long2 { transition-duration: 500ms; }
+.md-motion-duration-long3 { transition-duration: 550ms; }
+.md-motion-duration-long4 { transition-duration: 600ms; }

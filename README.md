@@ -2,7 +2,15 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, set your backend API URL in an env file so the frontend can talk to FastAPI.
+
+Create `.env.local` in this `frontend/` folder:
+
+```bash
+echo "NEXT_PUBLIC_BACKEND_API_URL=http://localhost:8000" > .env.local
+```
+
+Then run the development server:
 
 ```bash
 npm run dev
@@ -16,9 +24,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Key pages:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` – Landing with search bar
+- `/search` – Search results with filters (query param `q`)
+- `/dsas/[id]` – DSA detail with latest content and version history
+
+Branding
+
+- Fonts: This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to load EB Garamond (for headings) and Open Sans (for body) per branding guidance.
+- Colors: Primary (Matisse #205493), Hover/Dark (Tarawera #0a314d), Secondary (Smalt #002d74), Accent (Alizarin Crimson #d01319), Headings (Black Pearl #0a2240).
+- Utilities: See `/style-guide` in the running app for tokens and component primitives (buttons, links, cards).
 
 ## Learn More
 

@@ -1,103 +1,290 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import ModernSearchBar from "@/components/ModernSearchBar";
+import DSACard from "@/components/DSACard";
+import DSAListView from "@/components/DSAListView";
+import DSADetailView from "@/components/DSADetailView";
+import AdvancedFilters from "@/components/AdvancedFilters";
+import FilterChips from "@/components/FilterChips";
+import SearchSorting from "@/components/SearchSorting";
+import ViewModeToggle, { type ViewMode } from "@/components/ViewModeToggle";
+import { api } from "@/lib/config";
+import type { DSAListResponse } from "@/types/dsa";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState, useMemo } from "react";
+
+function buildQuery(params: Record<string, string | undefined>) {
+  const usp = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v && v.length > 0) usp.set(k, v);
+  }
+  return usp.toString();
+}
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const searchParams = useSearchParams();
+  const [data, setData] = useState<DSAListResponse>({ items: [], total: 0 });
+  const [facets, setFacets] = useState<{ submitting_offices: string[]; dsa_types: string[] }>({ submitting_offices: [], dsa_types: [] });
+  const [loading, setLoading] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>("cards");
+  const [showFilters, setShowFilters] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const q = searchParams.get("q") || undefined;
+  const submitting_office = searchParams.get("submitting_office") || undefined;
+  const dsa_type = searchParams.get("dsa_type") || undefined;
+  const min_age_days = searchParams.get("min_age_days") || undefined;
+  const max_age_days = searchParams.get("max_age_days") || undefined;
+  
+  const hasActiveSearch = !!(q || submitting_office || dsa_type || min_age_days || max_age_days);
+  const limit = hasActiveSearch ? 20 : 6;
+  const sort = searchParams.get("sort") || (!hasActiveSearch ? "created_desc" : "relevance");
+  const offset = parseInt(searchParams.get("offset") || "0", 10) || 0;
+
+  // Memoize query parameters to prevent unnecessary re-renders
+  const queryParams = useMemo(() => ({
+    q, submitting_office, dsa_type, min_age_days, max_age_days, limit: limit.toString(), offset: offset.toString(), sort
+  }), [q, submitting_office, dsa_type, min_age_days, max_age_days, limit, offset, sort]);
+
+  useEffect(() => {
+    async function fetchData() {
+      setLoading(true);
+      try {
+        // Fetch DSAs
+        const qs = buildQuery(queryParams);
+        const res = await api(`/api/dsas${qs ? `?${qs}` : ""}`, { cache: "no-store" });
+        if (res.ok) {
+          const result = (await res.json()) as DSAListResponse;
+          setData(result);
+        }
+
+        // Fetch facets
+        const facetsRes = await api(`/api/dsas/facets${q ? `?q=${encodeURIComponent(q)}` : ""}`, { cache: "no-store" });
+        if (facetsRes.ok) {
+          const facetsResult = await facetsRes.json();
+          setFacets(facetsResult);
+        }
+      } catch (error) {
+        console.error("Failed to fetch data:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchData();
+  }, [queryParams, q]);
+
+  // Show filters automatically when there's an active search
+  useEffect(() => {
+    setShowFilters(hasActiveSearch);
+  }, [hasActiveSearch]);
+
+  function renderResults() {
+    if (loading) {
+      return (
+        <div className="flex items-center justify-center py-12">
+          <div className="text-secondary md-body-large">Searching...</div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      );
+    }
+
+    if (data.items.length === 0 && hasActiveSearch) {
+      return (
+        <div className="text-center py-12">
+          <div className="text-secondary mb-4 md-body-large">No DSAs found</div>
+          {q && (
+            <div className="md-body-medium text-tertiary">
+              Try adjusting your search terms or filters
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    switch (viewMode) {
+      case "list":
+        return (
+          <div className="md-elevated-card">
+            {data.items.map((dsa) => (
+              <DSAListView key={dsa.id} dsa={dsa} />
+            ))}
+          </div>
+        );
+      case "detail":
+        return (
+          <div className="space-y-6">
+            {data.items.map((dsa) => (
+              <DSADetailView key={dsa.id} dsa={dsa} />
+            ))}
+          </div>
+        );
+      default:
+        return (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {data.items.map((dsa) => (
+              <DSACard key={dsa.id} dsa={dsa} />
+            ))}
+          </div>
+        );
+    }
+  }
+
+  return (
+    <main className="min-h-screen bg-primary">
+      {/* Hero */}
+      <section className="w-full bg-primary py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="max-w-3xl">
+            <h1 className="md-display-large font-semibold tracking-tight">Data Sharing Agreements</h1>
+            <p className="mt-4 text-secondary md-body-large leading-relaxed">
+              {hasActiveSearch 
+                ? "Search results for your query" 
+                : "Search, view, and manage DSAs with version history, RBAC, and document attachments."
+              }
+            </p>
+          </div>
+          <div className="mt-10 flex flex-col items-center">
+            <ModernSearchBar initial={q} placeholder="Search DSAs by title, summary, or office..." />
+            <div className="mt-4 md-body-medium text-tertiary text-center">
+              {hasActiveSearch ? (
+                <span>{data.total} result{data.total === 1 ? "" : "s"}{q && ` for "${q}"`}</span>
+              ) : (
+                <span>Use natural language to find agreements, documents, and related content</span>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Filter Chips - Show when there are active filters */}
+      {hasActiveSearch && (
+        <section className="bg-secondary py-4">
+          <div className="mx-auto max-w-6xl px-4">
+            <FilterChips />
+          </div>
+        </section>
+      )}
+
+      {/* Quick Links - Show only when no active search */}
+      {!hasActiveSearch && (
+        <section className="bg-secondary py-16">
+          <div className="mx-auto max-w-6xl px-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Link href="/submit" className="md-elevated-card hover:md-elevation-2 md-motion-easing-standard md-motion-duration-short4">
+              <div className="md-label-medium text-tertiary">Get Started</div>
+              <div className="mt-1 md-title-large font-semibold">Submit a new DSA</div>
+              <div className="mt-2 md-body-medium text-secondary">Create a DSA with structured content and attach documents via the wizard.</div>
+              <div className="mt-4"><span className="md-filled-button md-label-large bg-brand">Submit</span></div>
+            </Link>
+            <div className="md-elevated-card">
+              <div className="md-label-medium text-tertiary">Quick Actions</div>
+              <div className="mt-1 md-title-large font-semibold">Browse & Filter</div>
+              <div className="mt-2 md-body-medium text-secondary">Use the search bar above or click below to explore by category.</div>
+              <div className="mt-4">
+                <button onClick={() => setSidebarOpen(true)} className="md-filled-button md-label-large bg-brand-secondary">Explore Filters</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Main Content Area */}
+      <section className="bg-primary py-8">
+        <div className="mx-auto max-w-7xl px-4">
+          {hasActiveSearch || sidebarOpen ? (
+            /* Search Results Layout */
+            <div className="flex gap-8">
+              {/* Sidebar Filters */}
+              <div className={`w-80 flex-shrink-0 ${sidebarOpen ? 'block' : 'hidden lg:block'}`}>
+                <div className="sticky top-8">
+                  <AdvancedFilters facets={facets} />
+                </div>
+              </div>
+
+              {/* Results Area */}
+              <div className="flex-1 min-w-0">
+                {/* Search Controls */}
+                <div className="mb-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="md-headline-large font-semibold">
+                      {hasActiveSearch ? "Search Results" : "Browse DSAs"}
+                    </h2>
+                    <button
+                      onClick={() => setSidebarOpen(!sidebarOpen)}
+                      className="md-outlined-button md-label-medium"
+                    >
+                      {sidebarOpen ? 'Hide' : 'Show'} Filters
+                    </button>
+                  </div>
+                  
+                  {hasActiveSearch && <SearchSorting totalResults={data.total} />}
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="md-body-medium text-tertiary">
+                      {hasActiveSearch && q && `Showing results for "${q}"`}
+                      {!hasActiveSearch && "Explore all DSAs or use filters to narrow results"}
+                    </div>
+                    <ViewModeToggle value={viewMode} onChange={setViewMode} />
+                  </div>
+                </div>
+
+                {/* Results */}
+                <div className="space-y-6">
+                  {renderResults()}
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* Landing Page Layout */
+            <div>
+              <div className="flex items-end justify-between mb-6">
+                <h2 className="md-headline-large font-semibold">Latest Updates</h2>
+              </div>
+              
+              {data.items.length === 0 ? (
+                <div className="md-body-medium text-tertiary">No DSAs yet.</div>
+              ) : (
+                renderResults()
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Explore by category - Show only when no active search */}
+      {!hasActiveSearch && (
+        <section className="bg-secondary py-16">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="md-elevated-card">
+                <h3 className="md-title-large font-semibold">By Submitting Office</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {facets.submitting_offices.slice(0, 12).map((o) => (
+                    <Link key={o} href={`/?submitting_office=${encodeURIComponent(o)}`} className="md-shape-full px-3 py-1 border-brand text-brand hover:bg-brand hover:text-white md-motion-easing-standard md-motion-duration-short2 md-label-medium">
+                      {o}
+                    </Link>
+                  ))}
+                  {facets.submitting_offices.length === 0 && (
+                    <div className="md-body-medium text-tertiary">No offices yet.</div>
+                  )}
+                </div>
+              </div>
+              <div className="md-elevated-card">
+                <h3 className="md-title-large font-semibold">By DSA Type</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {facets.dsa_types.slice(0, 12).map((t) => (
+                    <Link key={t} href={`/?dsa_type=${encodeURIComponent(t)}`} className="md-shape-full px-3 py-1 border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white md-motion-easing-standard md-motion-duration-short2 md-label-medium">
+                      {t}
+                    </Link>
+                  ))}
+                  {facets.dsa_types.length === 0 && (
+                    <div className="md-body-medium text-tertiary">No types yet.</div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
   );
 }
